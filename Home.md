@@ -13,7 +13,6 @@ aircrack-ng, no hcxtools, no eaphammer at runtime.
 - **[Quickstart](Quickstart)** - build, scope, init, run, and a typical first pass.
 - **[TUI Guide](TUI-Guide)** - the terminal dashboard: every key and command.
 - **[Web Guide](Web-Guide)** - the browser interface, tab by tab.
-- **[Creating this Wiki](Creating-the-GitHub-Wiki)** - how these pages get published to GitHub.
 
 ## Three interfaces, one surface
 
