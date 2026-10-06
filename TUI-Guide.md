@@ -86,6 +86,7 @@ Point at an access point and press:
 | `u` | Decloak - recover a hidden network's name |
 | `P` | WPS Pixie Dust - one exchange, PIN recovered offline, passphrase read from M7 |
 | `C` | Clone the RADIUS certificate of an enterprise network |
+| `S` | Start the evil twin wearing this specific enterprise BSSID (choose which observed AP to mirror) |
 | `a` | Add this network's name to scope |
 | `x` | Exclude (veto) this BSSID from active work |
 | `m` | Mark / unmark this BSSID as a potential rogue (this BSSID only, not the whole ESSID; turns the name red) |
@@ -106,6 +107,11 @@ Point at an access point and press:
 | `U` | Hand it back to the channel plan |
 | `t` | Switch this adapter off (release it for another tool) / back on |
 
+Each adapter's `injection` line carries a one-line explanation. `inconclusive` reads as "not a
+failure - the driver took the frames but none looped back, common on mt76; transmitting proceeds",
+so two identical mt76x2u cards coming up `verified` and `inconclusive` is expected, not a fault.
+Only `failed` blocks active work.
+
 To USB-reset a wedged adapter live, stop capture and run `radios reset <radio>` from the command
 prompt (`:`). It power-cycles the one card and rebinds it without restarting warpd.
 
@@ -116,7 +122,12 @@ prompt (`:`). It power-cycles the one card and rebinds it without restarting war
 | `↑` `↓` | Move through the certificate library |
 | `enter` | Use the certificate under the cursor |
 | `g` | Generate a certificate from fields you type |
-| `S` / `X` | Start / stop the rogue access point |
+| `S` / `X` | Start / stop the rogue access point (here `S` wears the strongest observed BSSID; use `S` on the Access Points tab to pick a specific one) |
+
+The running view shows how long the rogue has been up, which certificate is on the air (source,
+subject, issuer, SHA-256), the RADIUS counters, and which BSSID it is wearing. A PMKID or handshake
+overheard from a WPA-Enterprise network is marked `802.1X / not crackable` on the Credentials tab -
+kept as evidence, but its key comes from the RADIUS exchange, not a passphrase.
 
 ## Jobs tab - keys
 
